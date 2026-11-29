@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#f7efdf" />
+    <meta name="description" content="Маленькая открытка для самой родной Мамочки — с любовью." />
+    <title>Для Мамочки — с любовью</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <div class="code-haze" aria-hidden="true">
+      <span>const love = { patience: true, hugs: 'always' };</span>
+      <span>function makeHerSmile() { return flowers + a letter; }</span>
+      <span>&lt;message to="Мамочка"&gt; спасибо за всё &lt;/message&gt;</span>
+      <span>if (home) { home = wherever Mom is; }</span>
+      <span>.love-you-mom { color: #e78391; display: flex; }</span>
+      <span>const today = 'твой особенный день';</span>
+    </div>
+    <canvas class="symbol-field" aria-hidden="true"></canvas>
+
+    <main class="page-shell">
+      <header class="topline">
+        <a class="signature" href="#home" aria-label="Открытка для Мамочки">
+          <span class="signature-mark">✳</span> маленький сайт с большой любовью
+        </a>
+        <span class="topline-note"><span class="status-dot"></span> сделано специально для тебя</span>
+      </header>
+
+      <section class="scene" id="home" aria-labelledby="page-title">
+        <div class="scene-heading">
+          <p class="eyebrow">сегодня всё для тебя</p>
+          <h1 id="page-title">Мамочка, <span>это тебе</span></h1>
+          <p class="intro">Я спрятал здесь кое-что тёплое. Нажми на конверт 💌</p>
+        </div>
+
+        <div class="desk-card">
+          <div class="card-top" aria-hidden="true">
+            <span class="window-dots"><i></i><i></i><i></i></span>
+            <span class="card-label">love-note.html</span>
+            <span class="card-tabs"><span>HTML</span><span>CSS</span><span>JS</span></span>
+          </div>
+
+          <div class="experience" data-experience>
+            <button class="envelope-button" type="button" aria-label="Открыть письмо для Мамочки" aria-pressed="false" data-envelope>
+              <span class="envelope-shadow" aria-hidden="true"></span>
+              <span class="letter" data-letter>
+                <span class="letter-ribbon"><span>№ 1</span><b>MOM</b></span>
+                <span class="letter-copy">
+                  <span class="letter-kicker">мамочке, с любовью</span>
+                  <strong>С Днём матери!</strong>
+                  <span>Ты — моё самое тёплое место.</span>
+                </span>
+                <svg class="bouquet" viewBox="0 0 180 180" role="img" aria-label="Розовый букет цветов">
+                  <path class="stem" d="M85 162c1-32-5-53-24-79m28 79c1-43 8-67 31-91m-29 91c-7-32-2-51 3-70m-8 57c-16-20-27-24-42-26m48 10c17-18 29-22 44-22" />
+                  <path class="leaf" d="M65 100c-19-2-26-14-25-26 17 0 28 8 31 23m48-22c3-17 15-24 29-24 0 16-10 27-28 30m-56 52c-15-12-29-10-39-2 9 13 23 17 39 8m61-32c14-10 27-8 38 0-9 12-22 16-38 9" />
+                  <g class="flower flower-a" transform="translate(59 68)"><circle r="17"/><circle class="petal" r="12"/><circle class="center" r="5"/></g>
+                  <g class="flower flower-b" transform="translate(120 67)"><circle r="19"/><circle class="petal" r="13"/><circle class="center" r="5"/></g>
+                  <g class="flower flower-c" transform="translate(93 88)"><circle r="19"/><circle class="petal" r="13"/><circle class="center" r="5"/></g>
+                  <g class="flower flower-d" transform="translate(53 113)"><circle r="13"/><circle class="petal" r="9"/><circle class="center" r="4"/></g>
+                  <g class="flower flower-e" transform="translate(134 104)"><circle r="14"/><circle class="petal" r="9"/><circle class="center" r="4"/></g>
+                  <path class="wrap" d="m62 105 36 16 34-18-24 53H79z"/><path class="wrap-fold" d="m98 121-4 35h13l-7-35 18-8z"/>
+                  <path class="bow" d="M95 122c-12-12-28-9-24 1 4 8 16 5 24-1 10 8 22 9 24 1 2-9-13-13-24-1z"/><circle class="bow-knot" cx="96" cy="122" r="4"/>
+                </svg>
+              </span>
+              <span class="envelope-back" aria-hidden="true"></span>
+              <span class="envelope-letter-edge" aria-hidden="true"></span>
+              <span class="envelope-flap" aria-hidden="true"></span>
+              <span class="envelope-front" aria-hidden="true"></span>
+              <span class="envelope-seal" aria-hidden="true">♥</span>
+              <span class="tap-hint" data-hint>нажми, чтобы открыть</span>
+            </button>
+          </div>
+
+          <div class="card-bottom" aria-hidden="true"><span>made with ♥</span><span>style.css <i>✿</i></span></div>
+        </div>
+
+        <div class="actions">
+          <button class="heart-button" type="button" aria-label="Отправить маме сердечко" data-heart>♥</button>
+          <button class="more-button" type="button" aria-expanded="false" data-more>Там есть кое-что ещё <span aria-hidden="true">↗</span></button>
+          <p class="more-message" data-more-message hidden>Спасибо, что ты всегда рядом. Я очень тебя люблю! <span>♥</span></p>
+        </div>
+      </section>
+
+      <footer class="footer">
+        <span>написано с любовью и парой строчек кода</span>
+        <button class="help-button" type="button" aria-expanded="false" data-help>подсказка</button>
+        <div class="help-popover" data-help-popover hidden>Коснись конверта, чтобы открыть письмо. Сердечко внизу отправит ещё немного любви 💗</div>
+      </footer>
+    </main>
+    <div class="toast" role="status" aria-live="polite" data-toast></div>
+  </body>
+</html>
