@@ -32,7 +32,7 @@
         <div class="scene-heading">
           <p class="eyebrow">сегодня всё для тебя</p>
           <h1 id="page-title">Мамочка, <span>это тебе</span></h1>
-          <p class="intro">Я спрятал здесь кое-что тёплое. Нажми на конверт 💌</p>
+          <p class="intro">Нажми или коснись конверта — внутри письмо 💌</p>
         </div>
 
         <div class="desk-card">
@@ -80,15 +80,15 @@
           <button class="heart-button" type="button" aria-label="Отправить маме сердечко" data-heart>♥</button>
           <button class="more-button" type="button" aria-expanded="false" data-more>Там есть кое-что ещё <span aria-hidden="true">↗</span></button>
           <p class="more-message" data-more-message hidden>Спасибо, что ты всегда рядом. Я очень тебя люблю! <span>♥</span></p>
+          <div class="toast" role="status" aria-live="polite" data-toast></div>
         </div>
       </section>
 
       <footer class="footer">
         <span>написано с любовью и парой строчек кода</span>
-        <button class="help-button" type="button" aria-expanded="false" data-help>подсказка</button>
-        <div class="help-popover" data-help-popover hidden>Коснись конверта, чтобы открыть письмо. Сердечко внизу отправит ещё немного любви 💗</div>
+        <button class="help-button" type="button" aria-expanded="false" aria-controls="help-popover" data-help>Как открыть? <span aria-hidden="true">?</span></button>
+        <div class="help-popover" id="help-popover" data-help-popover hidden>Нажми или коснись конверта, чтобы открыть письмо. Сердечко отправит маме ещё немного любви 💗</div>
       </footer>
     </main>
-    <div class="toast" role="status" aria-live="polite" data-toast></div>
   </body>
 </html>

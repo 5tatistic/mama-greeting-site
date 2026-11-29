@@ -18,7 +18,10 @@ envelope.addEventListener('click', () => {
   const isOpen = experience.classList.toggle('is-open');
   envelope.setAttribute('aria-pressed', String(isOpen));
   envelope.setAttribute('aria-label', isOpen ? 'Закрыть письмо для Мамочки' : 'Открыть письмо для Мамочки');
-  showToast(isOpen ? 'Для самой любимой Мамочки ♥' : 'Письмо ждёт, когда ты его откроешь');
+  if (isOpen) {
+    helpPopover.hidden = true;
+    helpButton.setAttribute('aria-expanded', 'false');
+  }
 });
 
 moreButton.addEventListener('click', () => {
@@ -31,6 +34,21 @@ helpButton.addEventListener('click', () => {
   const isExpanded = helpButton.getAttribute('aria-expanded') !== 'true';
   helpButton.setAttribute('aria-expanded', String(isExpanded));
   helpPopover.hidden = !isExpanded;
+});
+
+document.addEventListener('click', (event) => {
+  if (!helpButton.contains(event.target) && !helpPopover.contains(event.target)) {
+    helpPopover.hidden = true;
+    helpButton.setAttribute('aria-expanded', 'false');
+  }
+});
+
+document.addEventListener('keydown', (event) => {
+  if (event.key === 'Escape' && !helpPopover.hidden) {
+    helpPopover.hidden = true;
+    helpButton.setAttribute('aria-expanded', 'false');
+    helpButton.focus();
+  }
 });
 
 document.querySelector('[data-heart]').addEventListener('click', (event) => {
@@ -64,10 +82,12 @@ if (canvas && context && !reducedMotion) {
   let frame = 0;
   let lastFrame = 0;
   const isCoarse = window.matchMedia('(pointer: coarse)').matches;
-  const count = isCoarse ? 17 : 30;
+  const count = isCoarse ? 12 : 30;
+  const frameInterval = isCoarse ? 68 : 32;
+  const fontFamily = getComputedStyle(document.body).fontFamily;
 
   function resizeCanvas() {
-    const ratio = Math.min(window.devicePixelRatio || 1, 1.5);
+    const ratio = Math.min(window.devicePixelRatio || 1, isCoarse ? 1.25 : 1.5);
     width = window.innerWidth;
     height = window.innerHeight;
     canvas.width = Math.round(width * ratio);
@@ -85,10 +105,11 @@ if (canvas && context && !reducedMotion) {
       phase: Math.random() * Math.PI * 2,
       tint: Math.random() > 0.72 ? 'rose' : 'green',
     });
+    particles[index].font = `${particles[index].size}px ${fontFamily}`;
   }
 
   function draw(time) {
-    if (time - lastFrame < 32) {
+    if (time - lastFrame < frameInterval) {
       frame = requestAnimationFrame(draw);
       return;
     }
@@ -111,7 +132,7 @@ if (canvas && context && !reducedMotion) {
       }
       context.globalAlpha = nearPointer ? 0.35 * (1 - distance / 190) + 0.13 : 0.13;
       context.fillStyle = particle.tint === 'rose' ? '#be6c72' : '#69806e';
-      context.font = `${particle.size}px ${getComputedStyle(document.body).fontFamily}`;
+      context.font = particle.font;
       context.fillText(particle.char, particle.x, particle.y);
     }
     context.globalAlpha = 1;
